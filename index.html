@@ -3,86 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>मिशन रिपीट हिमाचल 2027 — CM सुक्खू जी डिजिटल वॉर-रूम</title>
+  <title>मिशन रिपीट हिमाचल 2027 — डिजिटल वॉर-रूम</title>
   <style>
-    :root {
-      --navy: #07192f;
-      --blue: #0f4c81;
-      --saffron: #f97316;
-      --green: #15803d;
-      --gold: #facc15;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 65px; }
-    .tricolor { height: 5px; background: linear-gradient(90deg, #f97316 33.3%, #ffffff 33.3% 66.6%, #16a34a 66.6%); }
-    .hero { background: linear-gradient(135deg, #07192f 0%, #0f4c81 60%, #14532d 100%); color: #fff; padding: 20px 16px 28px; border-bottom: 4px solid var(--saffron); }
-    .hero-inner { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-    .cm-avatar { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--gold); background: #ffedd5; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--navy); font-weight: 800; font-size: 0.78rem; overflow: hidden; margin: 0 auto; }
-    .cm-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .hero-text { flex: 1; min-width: 240px; }
-    .pill { display: inline-block; background: rgba(249,115,22,0.25); border: 1px solid #fb923c; color: #fed7aa; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 6px; }
-    .hero-text h1 { margin: 0; font-size: 1.4rem; line-height: 1.3; }
-    .hero-text h1 span { color: var(--gold); }
-    .hero-sub { margin: 6px 0 8px; font-size: 0.88rem; color: #e2e8f0; }
-    .quote { background: rgba(255,255,255,0.1); border-left: 3px solid var(--gold); padding: 6px 10px; font-size: 0.82rem; font-style: italic; color: #fef08a; border-radius: 0 6px 6px 0; }
-    .stats-wrap { max-width: 980px; margin: -18px auto 12px; padding: 0 12px; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: #fff; padding: 12px 6px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.1); border-top: 3px solid var(--green); text-align: center; }
-    .stats-grid strong { display: block; font-size: 1.15rem; color: var(--blue); font-weight: 800; }
-    .stats-grid span { font-size: 0.7rem; color: #475569; font-weight: 600; }
-    .top-nav { display: flex; overflow-x: auto; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 20; }
-    .top-nav button { flex: 1; padding: 12px 10px; border: none; background: none; font-weight: 700; color: #475569; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; font-size: 0.84rem; }
-    .top-nav button.active { color: var(--blue); border-bottom-color: var(--saffron); background: #fff7ed; }
-    .container { max-width: 980px; margin: 16px auto; padding: 0 12px; }
-    .section { display: none; }
-    .section.active { display: block; }
-    .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-    .card-title { margin: 0 0 12px; font-size: 1.08rem; color: var(--navy); border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-    .scheme-box { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid var(--blue); border-radius: 8px; padding: 12px; }
-    .scheme-box h4 { margin: 0 0 4px; color: var(--blue); font-size: 0.94rem; }
-    .scheme-box p { margin: 0; font-size: 0.82rem; color: #334155; }
-    .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .qa-btn { background: #ea580c; color: #fff; border: none; padding: 14px 10px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
-    .qa-btn.green { background: #15803d; }
-    .filter-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .filter-btn { padding: 7px 14px; border-radius: 20px; border: 1.5px solid var(--blue); background: #fff; color: var(--blue); font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-    .filter-btn.active { background: var(--blue); color: #fff; }
-    .post-card { border-left: 5px solid var(--saffron); position: relative; }
-    .post-card.done { border-left-color: var(--green); background: #f0fdf4; }
-    .tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: var(--blue); margin-bottom: 6px; }
-    .done-badge { float: right; background: #dcfce7; color: #15803d; padding: 3px 10px; border-radius: 12px; font-size: 0.74rem; font-weight: 700; }
-    .share-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 10px; }
-    .btn { display: inline-block; width: 100%; padding: 11px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; color: #fff; }
-    .share-grid button { padding: 9px 4px; font-size: 0.78rem; }
-    .btn-primary { background: var(--blue); }
-    .btn-green { background: var(--green); }
-    .btn-fb { background: #1877f2; }
-    .btn-x { background: #0f172a; }
-    .btn-saffron { background: var(--saffron); }
-    label { display: block; font-size: 0.85rem; font-weight: 700; margin: 10px 0 4px; }
-    input, select, textarea { width: 100%; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.94rem; }
-    .canvas-preview { width: 100%; max-width: 340px; margin: 14px auto; display: block; border-radius: 10px; border: 3px solid var(--navy); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    th { background: #eff6ff; color: var(--navy); }
-    .bar-bg { background: #e2e8f0; border-radius: 8px; overflow: hidden; height: 14px; margin-top: 4px; }
-    .bar-fill { background: linear-gradient(90deg, var(--blue), var(--green)); height: 100%; }
-    @media (max-width: 600px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .qa-grid { grid-template-columns: 1fr; }
-    }
+    :root { --navy:#07192f; --blue:#0f4c81; --saffron:#f97316; --green:#15803d; --gold:#facc15; --bg:#f1f5f9; }
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+    body { margin:0; background:var(--bg); color:#0f172a; padding-bottom:60px; }
+    .tricolor { height:5px; background:linear-gradient(90deg,#f97316 33.3%,#fff 33.3% 66.6%,#16a34a 66.6%); }
+    .hero { background:linear-gradient(135deg,#07192f 0%,#0f4c81 60%,#14532d 100%); color:#fff; padding:20px 16px 28px; border-bottom:4px solid var(--saffron); }
+    .hero-inner { max-width:980px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:16px; }
+    .cm-avatar { width:92px; height:92px; border-radius:50%; border:3px solid var(--gold); background:#ffedd5; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--navy); font-weight:800; font-size:0.78rem; overflow:hidden; margin:0 auto; }
+    .cm-avatar img { width:100%; height:100%; object-fit:cover; }
+    .hero-text { flex:1; min-width:240px; }
+    .pill { display:inline-block; background:rgba(249,115,22,0.25); border:1px solid #fb923c; color:#fed7aa; padding:3px 10px; border-radius:20px; font-size:0.75rem; font-weight:700; margin-bottom:6px; }
+    .hero-text h1 { margin:0; font-size:1.38rem; line-height:1.3; }
+    .hero-text h1 span { color:var(--gold); }
+    .hero-sub { margin:6px 0 8px; font-size:0.86rem; color:#e2e8f0; }
+    .quote { background:rgba(255,255,255,0.1); border-left:3px solid var(--gold); padding:6px 10px; font-size:0.8rem; font-style:italic; color:#fef08a; border-radius:0 6px 6px 0; }
+    .stats-wrap { max-width:980px; margin:-18px auto 12px; padding:0 12px; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; background:#fff; padding:12px 6px; border-radius:12px; box-shadow:0 4px 14px rgba(0,0,0,0.1); border-top:3px solid var(--green); text-align:center; }
+    .stats-grid strong { display:block; font-size:1.15rem; color:var(--blue); font-weight:800; }
+    .stats-grid span { font-size:0.7rem; color:#475569; font-weight:600; }
+    .top-nav { display:flex; overflow-x:auto; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.08); position:sticky; top:0; z-index:20; }
+    .top-nav button { flex:1; padding:12px 10px; border:none; background:none; font-weight:700; color:#475569; cursor:pointer; white-space:nowrap; border-bottom:3px solid transparent; font-size:0.84rem; }
+    .top-nav button.active { color:var(--blue); border-bottom-color:var(--saffron); background:#fff7ed; }
+    .container { max-width:980px; margin:16px auto; padding:0 12px; }
+    .section { display:none; }
+    .section.active { display:block; }
+    .card { background:#fff; border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,0.06); border:1px solid #e2e8f0; }
+    .card-title { margin:0 0 12px; font-size:1.08rem; color:var(--navy); border-bottom:2px solid #f1f5f9; padding-bottom:8px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+    .scheme-box { background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid var(--blue); border-radius:8px; padding:12px; }
+    .scheme-box h4 { margin:0 0 4px; color:var(--blue); font-size:0.94rem; }
+    .scheme-box p { margin:0; font-size:0.82rem; color:#334155; }
+    .qa-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+    .qa-btn { background:#ea580c; color:#fff; border:none; padding:14px 10px; border-radius:10px; font-weight:700; font-size:0.88rem; cursor:pointer; }
+    .qa-btn.green { background:#15803d; }
+    .filter-bar { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+    .filter-btn { padding:7px 14px; border-radius:20px; border:1.5px solid var(--blue); background:#fff; color:var(--blue); font-weight:700; font-size:0.8rem; cursor:pointer; }
+    .filter-btn.active { background:var(--blue); color:#fff; }
+    .post-card { border-left:5px solid var(--saffron); }
+    .post-card.done { border-left-color:var(--green); background:#f0fdf4; }
+    .tag { display:inline-block; padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700; background:#dbeafe; color:var(--blue); margin-bottom:6px; }
+    .done-badge { float:right; background:#dcfce7; color:#15803d; padding:3px 10px; border-radius:12px; font-size:0.74rem; font-weight:700; }
+    .share-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-top:10px; }
+    .btn { display:inline-block; width:100%; padding:11px; border:none; border-radius:8px; font-weight:700; font-size:0.9rem; cursor:pointer; color:#fff; }
+    .share-grid button { padding:9px 4px; font-size:0.78rem; }
+    .btn-primary { background:var(--blue); }
+    .btn-green { background:var(--green); }
+    .btn-fb { background:#1877f2; }
+    .btn-x { background:#0f172a; }
+    .btn-saffron { background:var(--saffron); }
+    label { display:block; font-size:0.85rem; font-weight:700; margin:10px 0 4px; }
+    input,select,textarea { width:100%; padding:10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:0.94rem; }
+    .canvas-preview { width:100%; max-width:340px; margin:14px auto; display:block; border-radius:10px; border:3px solid var(--navy); }
+    table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+    th,td { padding:8px 6px; border-bottom:1px solid #e2e8f0; text-align:left; }
+    th { background:#eff6ff; color:var(--navy); }
+    .bar-bg { background:#e2e8f0; border-radius:8px; overflow:hidden; height:14px; margin-top:4px; }
+    .bar-fill { background:linear-gradient(90deg,var(--blue),var(--green)); height:100%; }
+    @media(max-width:600px){ .stats-grid{grid-template-columns:repeat(2,1fr);} .qa-grid{grid-template-columns:1fr;} }
   </style>
 </head>
 <body>
 <div class="tricolor"></div>
 <header class="hero">
   <div class="hero-inner">
-    <div class="cm-avatar">
-      <img src="cm.jpg" alt="CM" onerror="this.style.display='none'; this.parentElement.innerHTML='<span>CM हिमाचल</span><span style=\'font-size:0.68rem;color:#c2410c;\'>सुक्खू सरकार</span>';" />
-    </div>
+    <div class="cm-avatar"><img src="cm.jpg" alt="CM" onerror="this.style.display='none';this.parentElement.innerHTML='<span>CM हिमाचल</span><span style=\'font-size:0.68rem;color:#c2410c;\'>सुक्खू सरकार</span>';" /></div>
     <div class="hero-text">
       <div class="pill">🇮🇳 मिशन रिपीट हिमाचल 2027 • डिजिटल वॉर-रूम</div>
       <h1>ठाकुर <span>सुखविंदर सिंह सुक्खू</span> जी के साथ — व्यवस्था परिवर्तन का संकल्प</h1>
@@ -102,19 +88,19 @@
 </div>
 
 <nav class="top-nav" id="mainNav">
-  <button class="active" onclick="showTab('home', 0)">🏠 होम व योजनाएं</button>
-  <button onclick="showTab('feed', 1)">📢 डेली कंटेंट हब</button>
-  <button onclick="showTab('poster', 2)">🖼️ अपना पोस्टर बनाएं</button>
-  <button onclick="showTab('join', 3)">🤝 वॉलंटियर बनें व ID</button>
-  <button onclick="showTab('board', 4)">🏆 जिला लीडरबोर्ड</button>
-  <button onclick="showTab('admin', 5)">⚙️ एडमिन व रिपोर्ट</button>
+  <button type="button" class="active" onclick="showTab('home',0)">🏠 होम व योजनाएं</button>
+  <button type="button" onclick="showTab('feed',1)">📢 डेली कंटेंट हब</button>
+  <button type="button" onclick="showTab('poster',2)">🖼️ अपना पोस्टर बनाएं</button>
+  <button type="button" onclick="showTab('join',3)">🤝 वॉलंटियर बनें व ID</button>
+  <button type="button" onclick="showTab('board',4)">🏆 जिला लीडरबोर्ड</button>
+  <button type="button" onclick="showTab('admin',5)">⚙️ एडमिन व रिपोर्ट</button>
 </nav>
 
 <div class="container">
   <div id="home" class="section active">
     <div class="qa-grid">
-      <button class="qa-btn" onclick="showTab('poster', 2)">🖼️ अपनी फोटो वाला पोस्टर बनाएं</button>
-      <button class="qa-btn green" onclick="showTab('join', 3)">🤝 जिला टीम से जुड़ें (ID कार्ड पाएं)</button>
+      <button type="button" class="qa-btn" onclick="showTab('poster',2)">🖼️ अपनी फोटो वाला पोस्टर बनाएं</button>
+      <button type="button" class="qa-btn green" onclick="showTab('join',3)">🤝 जिला टीम से जुड़ें (ID कार्ड पाएं)</button>
     </div>
     <div class="card">
       <h2 class="card-title">🌟 सुक्खू सरकार की प्रमुख जनकल्याणकारी योजनाएं</h2>
@@ -139,185 +125,9 @@
   </div>
 
   <div id="feed" class="section">
-  <div id="feed" class="section">
-    <div class="card" style="background:#eff6ff; border-color:#93c5fd;">
+    <div class="card" style="background:#eff6ff;border-color:#93c5fd;">
       <label style="margin-top:0;">आपकी सक्रिय वॉलंटियर ID:</label>
       <input type="text" id="activeRefId" placeholder="उदाहरण: BLP-001 (ID नहीं है तो 'वॉलंटियर बनें' पर जाएं)" />
-      <p id="myTodaySummary" style="margin:8px 0 0; font-size:0.84rem; color:#0f4c81; font-weight:700;"></p>
+      <p id="myTodaySummary" style="margin:8px 0 0;font-size:0.84rem;color:#0f4c81;font-weight:700;"></p>
     </div>
     <div class="filter-bar">
-      <button id="fltAll" class="filter-btn active" onclick="setFeedFilter('all')">सभी पोस्ट्स (All)</button>
-      <button id="fltUnshared" class="filter-btn" onclick="setFeedFilter('unshared')">⏳ बाकी बचे पोस्ट्स (Unshared)</button>
-    </div>
-    <div id="contentList"></div>
-  </div>
-
-  <div id="poster" class="section">
-    <div class="card">
-      <h2 class="card-title">🖼️ अपनी फोटो वाला समर्थक पोस्टर बनाएं</h2>
-      <label>अपना पूरा नाम:</label>
-      <input type="text" id="supName" placeholder="उदाहरण: राहुल शर्मा" oninput="drawSupporterPoster()" />
-      <label>अपना जिला:</label>
-      <select id="supDistrict" onchange="drawSupporterPoster()">
-        <option value="बिलासपुर (Bilaspur)">बिलासपुर (Bilaspur)</option>
-        <option value="कांगड़ा (Kangra)">कांगड़ा (Kangra)</option>
-        <option value="मंडी (Mandi)">मंडी (Mandi)</option>
-        <option value="शिमला (Shimla)">शिमला (Shimla)</option>
-        <option value="हमीरपुर (Hamirpur)">हमीरपुर (Hamirpur)</option>
-        <option value="ऊना (Una)">ऊना (Una)</option>
-        <option value="सोलन (Solan)">सोलन (Solan)</option>
-        <option value="सिरमौर (Sirmaur)">सिरमौर (Sirmaur)</option>
-        <option value="कुल्लू (Kullu)">कुल्लू (Kullu)</option>
-        <option value="चंबा (Chamba)">चंबा (Chamba)</option>
-        <option value="किन्नौर (Kinnaur)">किन्नौर (Kinnaur)</option>
-        <option value="लाहौल-स्पीति (Lahaul & Spiti)">लाहौल-स्पीति (Lahaul & Spiti)</option>
-      </select>
-      <label>अपनी फोटो चुनें:</label>
-      <input type="file" accept="image/*" onchange="loadPhoto(event, 'poster')" />
-      <canvas id="posterCanvas" width="600" height="750" class="canvas-preview"></canvas>
-      <button class="btn btn-green" onclick="downloadCanvas('posterCanvas', 'Mission_Repeat_Supporter.png')">⬇️ पोस्टर डाउनलोड करें</button>
-    </div>
-  </div>
-
-  <div id="join" class="section">
-    <div class="card">
-      <h2 class="card-title">🤝 जिला टीम से जुड़ें व डिजिटल ID कार्ड पाएं</h2>
-      <label>पूरा नाम:</label>
-      <input type="text" id="regName" placeholder="अपना नाम लिखें" />
-      <label>मोबाइल नंबर (WhatsApp):</label>
-      <input type="tel" id="regPhone" placeholder="10 अंकों का नंबर" />
-      <label>अपना जिला चुनें (12 जिले):</label>
-      <select id="regDistrict" onchange="updateConstituencies()">
-        <option value="BLP|Bilaspur">बिलासपुर (Bilaspur)</option>
-        <option value="KNG|Kangra">कांगड़ा (Kangra)</option>
-        <option value="MND|Mandi">मंडी (Mandi)</option>
-        <option value="SML|Shimla">शिमला (Shimla)</option>
-        <option value="HMR|Hamirpur">हमीरपुर (Hamirpur)</option>
-        <option value="UNA|Una">ऊना (Una)</option>
-        <option value="SLN|Solan">सोलन (Solan)</option>
-        <option value="SRM|Sirmaur">सिरमौर (Sirmaur)</option>
-        <option value="KLU|Kullu">कुल्लू (Kullu)</option>
-        <option value="CHM|Chamba">चंबा (Chamba)</option>
-        <option value="KNR|Kinnaur">किन्नौर (Kinnaur)</option>
-        <option value="LSP|Lahaul & Spiti">लाहौल-स्पीति (Lahaul & Spiti)</option>
-      </select>
-      <label>विधानसभा क्षेत्र (68 सीटें):</label>
-      <select id="regConsti"></select>
-      <label>ID कार्ड के लिए फोटो (वैकल्पिक):</label>
-      <input type="file" accept="image/*" onchange="loadPhoto(event, 'idcard')" />
-      <button class="btn btn-primary" style="margin-top:14px;" onclick="registerVolunteer()">रजिस्टर करें और ID कार्ड बनाएं</button>
-    </div>
-
-    <div class="card" id="idCardSection" style="display:none; text-align:center;">
-      <h2 class="card-title">🪪 आपका डिजिटल वॉलंटियर ID कार्ड</h2>
-      <p id="personalLinkText" style="font-size:0.82rem; color:#0f4c81; font-weight:700; word-break:break-all;"></p>
-      <canvas id="idCanvas" width="600" height="380" class="canvas-preview"></canvas>
-      <button class="btn btn-green" onclick="downloadCanvas('idCanvas', 'Himachal_Volunteer_ID.png')">⬇️ ID कार्ड डाउनलोड करें</button>
-    </div>
-  </div>
-
-  <div id="board" class="section">
-    <div class="card">
-      <h2 class="card-title">📊 जिला-वार लाइव प्रदर्शन (12 जिले)</h2>
-      <div id="districtBars"></div>
-    </div>
-    <div class="card">
-      <h2 class="card-title">🏆 शीर्ष वॉलंटियर रैंकिंग</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>रैंक</th><th>नाम व ID</th><th>जिला</th><th>पद</th><th>WA</th><th>FB</th><th>Visits</th><th>अंक</th></tr></thead>
-          <tbody id="leaderBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <div id="admin" class="section">
-    <div class="card">
-      <h2 class="card-title">⚙️ नया डेली पोस्टर / रील डालें</h2>
-      <label>कंटेंट प्रकार:</label>
-      <select id="postType">
-        <option value="सरकारी योजना पोस्टर">सरकारी योजना पोस्टर</option>
-        <option value="CM सुक्खू जी रील / वीडियो">CM सुक्खू जी रील / वीडियो</option>
-        <option value="जिला विकास अपडेट">जिला विकास अपडेट</option>
-      </select>
-      <label>शीर्षक:</label>
-      <input type="text" id="postTitle" placeholder="शीर्षक लिखें" />
-      <label>कैप्शन / संदेश:</label>
-      <textarea id="postCaption" rows="3" placeholder="संदेश लिखें..."></textarea>
-      <label>वीडियो / लिंक (वैकल्पिक):</label>
-      <input type="url" id="postUrl" placeholder="https://..." />
-      <button class="btn btn-saffron" style="margin-top:12px;" onclick="addNewPost()">+ लाइव फीड में जोड़ें</button>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">📈 पोस्ट-वार परफॉरमेंस रिपोर्ट</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>पोस्ट ID</th><th>शीर्षक</th><th>कुल शेयर</th><th>रेफरल Visits</th></tr></thead>
-          <tbody id="postPerfBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 class="card-title">🕵️ लाइव शेयर ऑडिट लॉग (किसने, क्या और कहां शेयर किया)</h2>
-      <button class="btn btn-green" style="margin-bottom:12px;" onclick="exportFullCSV()">⬇️ पूरी Excel / CSV रिपोर्ट डाउनलोड करें</button>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>समय</th><th>वॉलंटियर</th><th>जिला</th><th>क्या शेयर किया</th><th>कहां</th></tr></thead>
-          <tbody id="auditBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<script>
-const API_BASE_URL = "";
-
-const hpConstituencies = {
-  "Bilaspur": ["Jhanduta", "Ghumarwin", "Bilaspur Sadar", "Sri Naina Devi Ji"],
-  "Kangra": ["Nurpur", "Indora", "Fatehpur", "Jawali", "Dehra", "Jaswan-Pragpur", "Jawalamukhi", "Jaisinghpur", "Sullah", "Nagrota", "Kangra", "Shahpur", "Dharamshala", "Palampur", "Baijnath"],
-  "Mandi": ["Karsog", "Sundernagar", "Nachan", "Seraj", "Darang", "Jogindernagar", "Dharampur", "Mandi", "Balh", "Sarkaghat"],
-  "Shimla": ["Chopal", "Theog", "Kasumpti", "Shimla", "Shimla Rural", "Jubbal-Kotkhai", "Rampur", "Rohru"],
-  "Hamirpur": ["Bhoranj", "Sujanpur", "Hamirpur", "Barsar", "Nadaun"],
-  "Una": ["Chintpurni", "Gagret", "Haroli", "Una", "Kutlehar"],
-  "Solan": ["Arki", "Nalagarh", "Doon", "Solan", "Kasauli"],
-  "Sirmaur": ["Pachhad", "Nahan", "Sri Renukaji", "Paonta Sahib", "Shillai"],
-  "Kullu": ["Manali", "Kullu", "Banjar", "Anni"],
-  "Chamba": ["Churah", "Bharmour", "Chamba", "Dalhousie", "Bhattiyat"],
-  "Kinnaur": ["Kinnaur"],
-  "Lahaul & Spiti": ["Lahaul & Spiti"]
-};
-
-let volunteers = JSON.parse(localStorage.getItem('hp_v4_vols')) || [
-  { id: 'BLP-001', name: 'अमित शर्मा', phone: '98160XXXXX', district: 'Bilaspur', consti: 'Bilaspur Sadar', wa: 42, fb: 18, x: 5, views: 182 },
-  { id: 'KNG-001', name: 'प्रिया ठाकुर', phone: '94180XXXXX', district: 'Kangra', consti: 'Palampur', wa: 35, fb: 14, x: 4, views: 124 },
-  { id: 'SML-001', name: 'विक्रम नेगी', phone: '98170XXXXX', district: 'Shimla', consti: 'Shimla Rural', wa: 28, fb: 19, x: 6, views: 81 },
-  { id: 'HMR-001', name: 'राहुल राणा', phone: '94181XXXXX', district: 'Hamirpur', consti: 'Nadaun', wa: 30, fb: 12, x: 3, views: 64 },
-  { id: 'MND-001', name: 'सुनील वर्मा', phone: '98050XXXXX', district: 'Mandi', consti: 'Sundernagar', wa: 22, fb: 10, x: 2, views: 97 }
-];
-
-let posts = JSON.parse(localStorage.getItem('hp_v4_posts')) || [
-  { id: 'POST-101', type: 'सरकारी योजना पोस्टर', title: 'इंदिरा गांधी प्यारी बहना सुख सम्मान निधि योजना', caption: 'हिमाचल की पात्र महिलाओं को ₹1,500 प्रतिमाह सम्मान निधि। मुख्यमंत्री श्री सुखविंदर सिंह सुक्खू जी के नेतृत्व में महिला सशक्तिकरण। #MissionRepeatHimachal', url: '', shares: 85, visits: 240 },
-  { id: 'POST-102', type: 'CM सुक्खू जी रील / वीडियो', title: 'मुख्यमंत्री सुख आश्रय योजना — चिल्ड्रन ऑफ द स्टेट', caption: 'अनाथ बच्चों की उच्च शिक्षा और घर का पूरा खर्च उठाने वाला देश का पहला राज्य बना हिमाचल। #SukhuSarkar', url: '', shares: 64, visits: 190 },
-  { id: 'POST-103', type: 'ऐतिहासिक फैसला', title: '1.36 लाख कर्मचारियों के लिए पुरानी पेंशन (OPS) बहाल', caption: 'जो वादा किया वो निभाया — सुक्खू सरकार ने कर्मचारियों को दिया सुरक्षित भविष्य। #OPS #HimachalCongress', url: '', shares: 52, visits: 145 }
-];
-
-let auditLogs = JSON.parse(localStorage.getItem('hp_v4_logs')) || [
-  { time: 'आज, 09:30 AM', id: 'BLP-001', name: 'अमित शर्मा', district: 'Bilaspur', item: 'प्यारी बहना योजना (POST-101)', platform: 'WhatsApp' },
-  { time: 'आज, 10:15 AM', id: 'KNG-001', name: 'प्रिया ठाकुर', district: 'Kangra', item: 'सुख आश्रय योजना (POST-102)', platform: 'Facebook' }
-];
-
-let sharedPostIds = JSON.parse(localStorage.getItem('hp_v4_shared')) || [];
-let currentFilter = 'all';
-let posterPhoto = null;
-let idPhoto = null;
-
-function getPoints(v) {
-  return ((v.wa + v.fb + v.x) * 2) + (v.views || 0);
-}
-
-function getRankTitle(pts) {
